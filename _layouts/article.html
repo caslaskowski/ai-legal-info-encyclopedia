@@ -1,0 +1,105 @@
+---
+layout: default
+---
+{% assign cats = site.data.categories %}
+<article class="entry wrap-narrow">
+  <header class="entry-header">
+    <p class="entry-eyebrow mono">
+      {% for c in page.categories %}{% assign cat = cats | where: "slug", c | first %}{% if cat %}<a href="{{ '/contents/' | relative_url }}#{{ cat.slug }}">{{ cat.name }}</a>{% unless forloop.last %} · {% endunless %}{% endif %}{% endfor %}
+    </p>
+    <h1 class="entry-title">{{ page.title }}</h1>
+    <p class="entry-authors smallcaps">
+      {% for a in page.authors %}{{ a.name }}{% if a.affiliation %} <span class="affiliation">({{ a.affiliation }})</span>{% endif %}{% unless forloop.last %} &amp; {% endunless %}{% endfor %}
+    </p>
+    <p class="entry-dates mono">
+      First published {{ page.first_published | date: "%B %-d, %Y" }}{% if page.last_revised and page.last_revised != page.first_published %}; substantive revision {{ page.last_revised | date: "%B %-d, %Y" }}{% endif %}
+      · {{ page.review }}
+    </p>
+  </header>
+
+  {% if page.abstract %}
+  <div class="entry-abstract">
+    <p>{{ page.abstract }}</p>
+  </div>
+  {% endif %}
+
+  <nav class="entry-toc" id="entry-toc" aria-label="Entry contents" hidden>
+    <h2 class="toc-heading smallcaps">Contents</h2>
+    <ol id="entry-toc-list"></ol>
+  </nav>
+
+  <div class="entry-body" id="entry-body">
+    {{ content }}
+  </div>
+
+  <footer class="entry-footer">
+    {% if page.related_entries and page.related_entries.size > 0 %}
+    <section class="entry-related">
+      <h2 class="smallcaps">Related Entries</h2>
+      <ul>
+        {% for slug in page.related_entries %}
+          {% assign target = "/entries/" | append: slug | append: "/" %}
+          {% assign rel = site.articles | where_exp: "a", "a.url == target" | first %}
+          {% if rel %}<li><a href="{{ rel.url | relative_url }}">{{ rel.title }}</a></li>{% endif %}
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if page.keywords and page.keywords.size > 0 %}
+    <p class="entry-keywords mono">Keywords: {{ page.keywords | join: " · " }}</p>
+    {% endif %}
+
+    <section class="cite-block">
+      <h2 class="smallcaps">How to Cite This Entry</h2>
+      <p class="mono cite-line">{% for a in page.authors %}{{ a.name }}{% unless forloop.last %} &amp; {% endunless %}{% endfor %},
+        <em>{{ page.title }}</em>, in {{ site.publisher }}
+        ({% if page.last_revised %}{{ page.last_revised | date: "%Y" }}{% else %}{{ page.first_published | date: "%Y" }}{% endif %} ed.),
+        {{ page.url | absolute_url }}.</p>
+      <p class="cite-note">Entries are versioned in the open. The complete revision history of this entry is available in the
+        <a href="{{ site.repo_url }}/commits/main/_articles/{{ page.path | split: '/' | last }}">repository log</a>.
+        Spot something outdated? <a href="{{ site.repo_url }}/issues/new?template=entry-revision.yml&title=%5BRevision%5D%20{{ page.title | url_encode }}">Suggest a revision</a>.</p>
+    </section>
+  </footer>
+</article>
+
+<script>
+  // Build a numbered table of contents from the entry's h2 headings,
+  // in the style of Stanford Encyclopedia of Philosophy section lists.
+  (function () {
+    var body = document.getElementById('entry-body');
+    var toc = document.getElementById('entry-toc');
+    var list = document.getElementById('entry-toc-list');
+    if (!body || !toc || !list) return;
+    var heads = body.querySelectorAll('h2');
+    if (heads.length < 2) return;
+    heads.forEach(function (h, i) {
+      if (!h.id) h.id = 'section-' + (i + 1);
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent;
+      li.appendChild(a);
+      // Nest any h3s that follow this h2 before the next h2.
+      var sub = document.createElement('ol');
+      var sib = h.nextElementSibling;
+      var j = 0;
+      while (sib && sib.tagName !== 'H2') {
+        if (sib.tagName === 'H3') {
+          j += 1;
+          if (!sib.id) sib.id = h.id + '-' + j;
+          var sli = document.createElement('li');
+          var sa = document.createElement('a');
+          sa.href = '#' + sib.id;
+          sa.textContent = sib.textContent;
+          sli.appendChild(sa);
+          sub.appendChild(sli);
+        }
+        sib = sib.nextElementSibling;
+      }
+      if (sub.children.length) li.appendChild(sub);
+      list.appendChild(li);
+    });
+    toc.hidden = false;
+  })();
+</script>

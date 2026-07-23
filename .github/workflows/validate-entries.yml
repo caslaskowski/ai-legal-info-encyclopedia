@@ -1,0 +1,45 @@
+name: Validate entries
+
+on:
+  pull_request:
+    paths:
+      - "_articles/**"
+      - "_data/categories.yml"
+  push:
+    branches: [main]
+    paths:
+      - "_articles/**"
+      - "_data/categories.yml"
+
+jobs:
+  validate:
+    name: Check entry front matter
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install pyyaml
+
+      - name: Validate entries
+        run: python scripts/validate_entries.py
+
+  build:
+    name: Confirm site builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Build with Jekyll
+        run: bundle exec jekyll build --strict_front_matter
+        env:
+          JEKYLL_ENV: production

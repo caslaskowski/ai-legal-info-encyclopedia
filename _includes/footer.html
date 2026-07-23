@@ -1,0 +1,16 @@
+<footer class="site-footer">
+  <div class="caption-rule flip" aria-hidden="true"><span class="rule-thin"></span><span class="rule-thick"></span></div>
+  <div class="wrap footer-inner">
+    <p class="footer-title">{{ site.title }}</p>
+    <p class="footer-meta mono">
+      Est. {{ site.established }} · Open access ·
+      Entries licensed <a href="{{ site.content_license_url }}">{{ site.content_license }}</a> ·
+      <a href="{{ '/feed/articles.xml' | relative_url }}">RSS</a> ·
+      <a href="{{ site.repo_url }}">Source &amp; contributions on GitHub</a>
+    </p>
+    <p class="footer-note">
+      A living reference, revised in the open. Found an error or an entry gone stale?
+      <a href="{{ site.repo_url }}/issues/new/choose">Tell the editors</a> — that is how a living reference stays alive.
+    </p>
+  </div>
+</footer>

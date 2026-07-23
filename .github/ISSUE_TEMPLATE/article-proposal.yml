@@ -1,0 +1,97 @@
+name: "Article Proposal"
+description: "Propose a new encyclopedia entry. An editor will respond within about two weeks."
+title: "[Proposal] "
+labels: ["proposal", "editorial-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for proposing an entry! Practitioner experience counts as much as publication history here.
+        Our editors keep a roadmap of committed topics; if your proposal matches one, the path to
+        publication is short. Proposing something new is equally welcome — just make the case below.
+
+  - type: input
+    id: working-title
+    attributes:
+      label: "Working title"
+      description: "Descriptive beats clever. You can refine it during drafting."
+      placeholder: "e.g., Citators and Algorithmic Treatment Signals"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: topic-area
+    attributes:
+      label: "Primary topic area"
+      description: "These match the taxonomy in _data/categories.yml."
+      options:
+        - "Foundations"
+        - "Legal Information Systems"
+        - "Data"
+        - "Ethics, Equity & Impact"
+        - "Law & Governance of AI"
+        - "The Profession"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: toc-status
+    attributes:
+      label: "Is this topic on the editorial table of contents?"
+      options:
+        - "Yes — I am claiming a listed topic"
+        - "No — this is a new topic (I make the case below)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: abstract
+    attributes:
+      label: "Abstract (150–300 words)"
+      description: "What will the entry cover, and what will it deliberately leave out? Pair the promise with the peril."
+    validations:
+      required: true
+
+  - type: textarea
+    id: why-now
+    attributes:
+      label: "Why does the profession need this entry?"
+      description: "Who will use it, and for what? If proposing an unlisted topic, make the editorial case here."
+    validations:
+      required: true
+
+  - type: textarea
+    id: author-background
+    attributes:
+      label: "Your relevant background"
+      description: "Roles, projects, teaching, or publications relevant to this topic. Practitioner expertise is expertise."
+    validations:
+      required: true
+
+  - type: textarea
+    id: conflicts
+    attributes:
+      label: "Conflicts of interest"
+      description: "Vendor employment, consulting, funding, or other relationships relevant to the topic. 'None' is a complete answer; silence is not."
+    validations:
+      required: true
+
+  - type: input
+    id: timeline
+    attributes:
+      label: "Proposed drafting timeline"
+      placeholder: "e.g., first draft within 10 weeks of acceptance"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: agreements
+    attributes:
+      label: "Agreements"
+      options:
+        - label: "I have read the contribution guidelines (CONTRIBUTING.md)."
+          required: true
+        - label: "If published, I agree to license the entry under CC BY 4.0."
+          required: true
+        - label: "I understand I will be invited to steward future revisions of this entry."
+          required: true

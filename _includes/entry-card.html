@@ -1,0 +1,14 @@
+{% comment %}
+  Usage: {% include entry-card.html entry=article %}
+  Renders one entry as a catalog-card style listing.
+{% endcomment %}
+<article class="entry-card">
+  <h3 class="entry-card-title"><a href="{{ include.entry.url | relative_url }}">{{ include.entry.title }}</a></h3>
+  <p class="entry-card-authors smallcaps">
+    {% for a in include.entry.authors %}{{ a.name }}{% unless forloop.last %} &amp; {% endunless %}{% endfor %}
+  </p>
+  <p class="entry-card-meta mono">
+    First published {{ include.entry.first_published | date: "%b %-d, %Y" }}{% if include.entry.last_revised and include.entry.last_revised != include.entry.first_published %} · Revised {{ include.entry.last_revised | date: "%b %-d, %Y" }}{% endif %}
+  </p>
+  {% if include.entry.abstract %}<p class="entry-card-abstract">{{ include.entry.abstract | strip_html | truncatewords: 42 }}</p>{% endif %}
+</article>

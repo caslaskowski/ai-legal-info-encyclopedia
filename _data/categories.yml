@@ -1,0 +1,43 @@
+# The controlled taxonomy for the encyclopedia.
+#
+# Every entry's `categories:` list must use slugs from this file — the
+# validation workflow enforces it. To add a topic area, add it here first;
+# the Contents page, the homepage browse list, and the proposal issue form
+# all read from this file, so one edit updates everything.
+
+- slug: foundations
+  name: "Foundations"
+  description: >
+    Plain-language technical groundwork: what these systems are, how they are
+    built, and how to evaluate claims about them. No computer science degree
+    required — that is the point.
+
+- slug: legal-information-systems
+  name: "Legal Information Systems"
+  description: >
+    Where AI already lives in our tools: research platforms, citators,
+    e-discovery, analytics, and the algorithms that decide what we find.
+
+- slug: data
+  name: "Data"
+  description: >
+    The substrate beneath every model: where legal data comes from, who
+    controls it, what it costs, what it omits, and who it omits.
+
+- slug: ethics-equity-impact
+  name: "Ethics, Equity & Impact"
+  description: >
+    Who is affected, who was excluded, and who decides. Access to justice,
+    algorithmic decision-making, and the communities our systems touch.
+
+- slug: law-and-governance
+  name: "Law & Governance of AI"
+  description: >
+    The rules of the road: regulation, court rules, professional
+    responsibility, copyright, and liability.
+
+- slug: the-profession
+  name: "The Profession"
+  description: >
+    Practice-facing guidance for legal information work: teaching, evaluating,
+    procuring, negotiating, and leading.

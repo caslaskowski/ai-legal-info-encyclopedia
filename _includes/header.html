@@ -1,0 +1,17 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="running-head" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="{{ '/contents/' | relative_url }}">Contents</a>
+      <a href="{{ '/entries/' | relative_url }}">All Entries</a>
+      <a href="{{ '/propose/' | relative_url }}">Propose an Entry</a>
+      <a href="{{ '/about/' | relative_url }}">About</a>
+    </nav>
+    <form class="header-search" role="search" action="{{ '/search/' | relative_url }}" method="get">
+      <label class="visually-hidden" for="header-q">Search the encyclopedia</label>
+      <input id="header-q" type="search" name="q" placeholder="Search entries…" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+  <div class="caption-rule" aria-hidden="true"><span class="rule-thick"></span><span class="rule-thin"></span></div>
+</header>

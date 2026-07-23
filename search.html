@@ -1,0 +1,21 @@
+---
+layout: default
+title: Search
+permalink: /search/
+---
+<article class="page wrap-narrow">
+  <header class="page-header">
+    <h1 class="page-title">Search</h1>
+  </header>
+  <div class="page-body">
+    <form class="search-page-form" role="search" action="{{ '/search/' | relative_url }}" method="get">
+      <label class="visually-hidden" for="search-q">Search the encyclopedia</label>
+      <input id="search-q" type="search" name="q" placeholder="Search titles, abstracts, authors, keywords, and full text…" autocomplete="off" autofocus>
+      <button type="submit">Search</button>
+    </form>
+    <p id="search-status" class="mono search-status" role="status"></p>
+    <div id="search-results"></div>
+  </div>
+</article>
+<script>window.SEARCH_INDEX_URL = "{{ '/search.json' | relative_url }}";</script>
+<script src="{{ '/assets/js/search.js' | relative_url }}"></script>

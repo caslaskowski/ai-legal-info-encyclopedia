@@ -1,0 +1,51 @@
+name: "Entry Revision Suggestion"
+description: "Report an error, an omission, or a development that makes a published entry outdated."
+title: "[Revision] "
+labels: ["revision", "editorial-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A living reference stays alive because readers like you report when the field has moved.
+        Thank you — this is the maintenance model working as designed.
+
+  - type: input
+    id: entry
+    attributes:
+      label: "Which entry?"
+      description: "Paste the entry's URL or title."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "What kind of issue?"
+      options:
+        - "Factual error"
+        - "Outdated — the field has moved"
+        - "Missing perspective or omission"
+        - "Broken citation or link"
+        - "Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: "What needs to change, and why?"
+      description: "Point to sources where you can — a citation, a case, a study, a rule change."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: willing
+    attributes:
+      label: "Are you willing to help draft the revision?"
+      description: "No obligation — reporting alone is a real contribution."
+      options:
+        - "Yes, I can draft it"
+        - "Yes, I can review a draft"
+        - "No, reporting only"
+    validations:
+      required: true

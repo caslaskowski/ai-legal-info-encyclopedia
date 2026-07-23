@@ -1,0 +1,21 @@
+---
+layout: default
+title: All Entries
+permalink: /entries/
+---
+{% assign published = site.articles | where: "status", "published" | sort: "title" %}
+<article class="page wrap-narrow">
+  <header class="page-header">
+    <h1 class="page-title">All Entries</h1>
+    <p class="page-subtitle mono">{{ published.size }} published {% if published.size == 1 %}entry{% else %}entries{% endif %}, alphabetical by title.</p>
+  </header>
+  <div class="page-body">
+    {% if published.size > 0 %}
+      {% for entry in published %}
+        {% include entry-card.html entry=entry %}
+      {% endfor %}
+    {% else %}
+      <p class="empty-note">No entries yet. <a href="{{ '/propose/' | relative_url }}">Propose the first.</a></p>
+    {% endif %}
+  </div>
+</article>

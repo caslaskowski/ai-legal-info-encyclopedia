@@ -1,0 +1,68 @@
+# ---------------------------------------------------------------
+# Site identity — edit these three lines and the whole site updates
+# ---------------------------------------------------------------
+title: "The Encyclopedia of AI & Legal Information"
+tagline: "A peer-reviewed, open-access reference for legal information professionals"
+description: >
+  An open-access, peer-reviewed encyclopedia of artificial intelligence and
+  legal information, written by and for law librarians, legal technologists,
+  educators, judges, and the legal academy. Inspired by the Stanford
+  Encyclopedia of Philosophy.
+
+# For a GitHub *project* page (https://USERNAME.github.io/REPO-NAME/),
+# set baseurl to "/REPO-NAME". For a user/organization page or a custom
+# domain, leave it as "".
+url: ""
+baseurl: ""
+
+# Shown in the footer and used in generated citations.
+publisher: "The Encyclopedia of AI & Legal Information"
+established: 2026
+content_license: "CC BY 4.0"
+content_license_url: "https://creativecommons.org/licenses/by/4.0/"
+repo_url: "https://github.com/YOUR-ORG/ai-legal-info-encyclopedia"
+
+# ---------------------------------------------------------------
+# Collections: every entry is a Markdown file in _articles/
+# ---------------------------------------------------------------
+collections:
+  articles:
+    output: true
+    permalink: /entries/:name/
+    sort_by: title
+
+defaults:
+  - scope:
+      path: ""
+      type: articles
+    values:
+      layout: article
+      status: published
+      review: "editor-reviewed"
+
+# ---------------------------------------------------------------
+# Build settings (all plugins below are supported by GitHub Pages)
+# ---------------------------------------------------------------
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  collections:
+    - articles
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - scripts/
+  - README.md
+  - CONTRIBUTING.md
+  - TABLE_OF_CONTENTS.md
+  - LICENSE
+  - vendor/

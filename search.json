@@ -1,0 +1,19 @@
+---
+layout: null
+---
+{% assign published = site.articles | where: "status", "published" %}
+[
+{% for a in published %}
+  {
+    "title": {{ a.title | jsonify }},
+    "url": {{ a.url | relative_url | jsonify }},
+    "abstract": {{ a.abstract | default: "" | strip_html | jsonify }},
+    "authors": {{ a.authors | map: "name" | join: ", " | jsonify }},
+    "categories": {{ a.categories | jsonify }},
+    "keywords": {{ a.keywords | jsonify }},
+    "first_published": {{ a.first_published | date: "%Y-%m-%d" | jsonify }},
+    "last_revised": {{ a.last_revised | default: a.first_published | date: "%Y-%m-%d" | jsonify }},
+    "body": {{ a.content | strip_html | normalize_whitespace | truncatewords: 400, "" | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{% endfor %}
+]

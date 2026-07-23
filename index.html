@@ -1,0 +1,66 @@
+---
+layout: default
+---
+{% assign published = site.articles | where: "status", "published" | sort: "first_published" | reverse %}
+{% assign revised = published | where_exp: "a", "a.last_revised and a.last_revised != a.first_published" | sort: "last_revised" | reverse %}
+
+<section class="masthead">
+  <div class="wrap">
+    <p class="masthead-kicker mono">Vol. {{ site.time | date: "%Y" | minus: site.established | plus: 1 }} · Est. {{ site.established }} · Peer-Reviewed · Open Access</p>
+    <h1 class="masthead-title">{{ site.title }}</h1>
+    <p class="masthead-tagline">{{ site.tagline }}</p>
+    <form class="masthead-search" role="search" action="{{ '/search/' | relative_url }}" method="get">
+      <label class="visually-hidden" for="home-q">Search the encyclopedia</label>
+      <input id="home-q" type="search" name="q" placeholder="Search titles, abstracts, authors, and keywords…" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+    <p class="masthead-browse mono"><a href="{{ '/contents/' | relative_url }}">Browse the full contents →</a></p>
+  </div>
+</section>
+
+<div class="wrap home-columns">
+  <div class="home-main">
+    <section class="home-section">
+      <h2 class="section-heading smallcaps">Recently Published</h2>
+      {% if published.size > 0 %}
+        {% for entry in published limit: 5 %}
+          {% include entry-card.html entry=entry %}
+        {% endfor %}
+      {% else %}
+        <p class="empty-note">No entries yet. The shelves are built; now we fill them. <a href="{{ '/propose/' | relative_url }}">Propose the first entry.</a></p>
+      {% endif %}
+    </section>
+
+    {% if revised.size > 0 %}
+    <section class="home-section">
+      <h2 class="section-heading smallcaps">Recently Revised</h2>
+      {% for entry in revised limit: 3 %}
+        {% include entry-card.html entry=entry %}
+      {% endfor %}
+    </section>
+    {% endif %}
+  </div>
+
+  <aside class="home-aside">
+    <section class="aside-block">
+      <h2 class="section-heading smallcaps">About This Project</h2>
+      <p>A living, citable reference on artificial intelligence and legal information — written by the profession, reviewed by the profession, and revised in the open as the field moves. Every entry pairs the promise of these tools with their limits, because both are real.</p>
+      <p><a href="{{ '/about/' | relative_url }}">Read more about the project →</a></p>
+    </section>
+
+    <section class="aside-block">
+      <h2 class="section-heading smallcaps">Browse by Topic</h2>
+      <ul class="topic-list">
+        {% for cat in site.data.categories %}
+          {% assign count = published | where_exp: "a", "a.categories contains cat.slug" | size %}
+          <li><a href="{{ '/contents/' | relative_url }}#{{ cat.slug }}">{{ cat.name }}</a> <span class="mono topic-count">{{ count }}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="aside-block aside-charge">
+      <h2 class="section-heading smallcaps">Write for Us</h2>
+      <p>See a gap in the contents? Do not wait to be invited. <a href="{{ '/propose/' | relative_url }}">Propose an entry</a> and help build the reference our profession needs.</p>
+    </section>
+  </aside>
+</div>
