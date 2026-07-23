@@ -13,14 +13,14 @@ description: >
 # set baseurl to "/REPO-NAME". For a user/organization page or a custom
 # domain, leave it as "".
 url: ""
-baseurl: ""
+baseurl: "https://github.com/caslaskowski/ai-legal-info-encyclopedia"
 
 # Shown in the footer and used in generated citations.
 publisher: "The Encyclopedia of AI & Legal Information"
 established: 2026
 content_license: "CC BY 4.0"
 content_license_url: "https://creativecommons.org/licenses/by/4.0/"
-repo_url: "https://github.com/YOUR-ORG/ai-legal-info-encyclopedia"
+repo_url: "https://github.com/caslaskowski/ai-legal-info-encyclopedia"
 
 # ---------------------------------------------------------------
 # Collections: every entry is a Markdown file in _articles/
