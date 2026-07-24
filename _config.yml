@@ -61,6 +61,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - scripts/
+  - docs/
   - README.md
   - CONTRIBUTING.md
   - TABLE_OF_CONTENTS.md

@@ -1,15 +1,12 @@
 name: Validate entries
 
+# Runs on every change. The build job uses the github-pages gem, which pins
+# the same Jekyll version GitHub Pages runs, so incompatible Liquid is caught
+# here rather than by a failed deploy.
 on:
   pull_request:
-    paths:
-      - "_articles/**"
-      - "_data/categories.yml"
   push:
     branches: [main]
-    paths:
-      - "_articles/**"
-      - "_data/categories.yml"
 
 jobs:
   validate:
