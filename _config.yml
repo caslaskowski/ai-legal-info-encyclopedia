@@ -12,8 +12,8 @@ description: >
 # For a GitHub *project* page (https://USERNAME.github.io/REPO-NAME/),
 # set baseurl to "/REPO-NAME". For a user/organization page or a custom
 # domain, leave it as "".
-url: ""
-baseurl: "https://github.com/caslaskowski/ai-legal-info-encyclopedia"
+url: "https://caslaskowski.github.io"
+baseurl: "/ai-legal-info-encyclopedia"
 
 # Shown in the footer and used in generated citations.
 publisher: "The Encyclopedia of AI & Legal Information"
